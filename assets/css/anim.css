@@ -1,0 +1,71 @@
+/* Versão animada — camada extra sobre style.css.
+   Tudo aqui é desligado para quem pede menos movimento no sistema. */
+
+/* 1. Calçadão em movimento lento, como as ondas do mar */
+@keyframes mar { from { background-position: 0 0; } to { background-position: 240px 0; } }
+.ondas::before { animation: mar 60s linear infinite; }
+
+/* 2. Entrada do topo da página inicial */
+@keyframes sobe { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes ergue { from { clip-path: inset(100% 0 0 0 round 180px 180px 0 0); } to { clip-path: inset(0 0 0 0 round 180px 180px 0 0); } }
+@keyframes aparece { from { opacity: 0; } to { opacity: 1; } }
+.js .hero-text { animation: sobe .9s cubic-bezier(.2,.7,.2,1) .1s both; }
+.js .hero-text h1 { animation: sobe .9s cubic-bezier(.2,.7,.2,1) .25s both; }
+.js .hero-text .hero-lede { animation: sobe .9s cubic-bezier(.2,.7,.2,1) .4s both; }
+.js .hero-text .hero-actions { animation: sobe .9s cubic-bezier(.2,.7,.2,1) .55s both; }
+.js .hero-figure { animation: ergue 1.2s cubic-bezier(.6,0,.2,1) .3s both; }
+.js .hero-figure figcaption { animation: aparece .8s ease 1.3s both; }
+.js .hero-address { animation: aparece .8s ease .9s both; }
+
+/* Topo das páginas internas */
+.js .page-head .plate { animation: sobe .8s cubic-bezier(.2,.7,.2,1) .05s both; }
+
+/* 3. Revelação ao rolar a página */
+.js [data-reveal] { opacity: 0; transform: translateY(32px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 90ms); }
+.js [data-reveal].visto { opacity: 1; transform: none; }
+.js .feature-media[data-reveal] { transform: translateX(40px); }
+.js .feature-media[data-reveal].visto { transform: none; }
+
+/* 4. Cabeçalho que se compacta ao rolar */
+.site-header { transition: box-shadow .3s ease; }
+.site-header .wrap { transition: min-height .3s ease; }
+.brand img { transition: width .3s ease; }
+.site-header.rolou { box-shadow: 0 6px 24px rgba(11, 50, 68, .12); }
+.site-header.rolou .wrap { min-height: 4rem; }
+@media (min-width: 961px) { .site-header.rolou .brand img { width: 185px; } }
+
+/* 5. Menu do celular abrindo suave */
+@media (max-width: 960px) {
+  .nav.is-open { animation: desce .25s ease both; }
+  @keyframes desce { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+}
+
+/* 6. Interações */
+.btn { transition: background-color .15s, color .15s, border-color .15s, transform .2s ease, box-shadow .2s ease; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(11, 50, 68, .18); }
+.btn:active { transform: translateY(0); box-shadow: none; }
+
+.t-img { display: block; overflow: hidden; border-radius: var(--radius); margin-bottom: 1rem; }
+.t-item .t-img img { margin-bottom: 0; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.t-item a:hover .t-img img { transform: scale(1.06); }
+
+.area li a, .aside-box li a { transition: color .15s, padding-left .25s ease; }
+.area li a:hover, .aside-box li a:hover { padding-left: .5rem; }
+
+.person img, .member img { transition: transform .6s cubic-bezier(.2,.7,.2,1), filter .6s; }
+.person:hover img { transform: translateY(-6px); }
+
+.photos { overflow: hidden; }
+.photos img { transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.photos img:hover { transform: scale(1.03); }
+
+/* 7. Botão de WhatsApp no celular chama atenção uma vez */
+@keyframes chama { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.08); } 60% { transform: scale(.98); } }
+.wa-float { animation: chama 1s ease 2.5s 2 both; }
+
+/* Menos movimento: tudo parado e visível */
+@media (prefers-reduced-motion: reduce) {
+  .ondas::before, .js .hero-text, .js .hero-text *, .js .hero-figure, .js .hero-figure figcaption, .js .hero-address, .js .page-head .plate, .wa-float { animation: none !important; }
+  .js [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .t-item a:hover .t-img img, .person:hover img, .photos img:hover, .btn:hover { transform: none !important; }
+}
